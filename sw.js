@@ -1,8 +1,8 @@
 /* Service worker: giúp app mở được khi mất mạng.
    File của app: ưu tiên bản mới trên mạng, mất mạng/mạng chậm thì dùng bản đã lưu.
    Tailwind và font: dùng bản đã lưu trước. YouTube: không can thiệp. */
-const CACHE = 'hat-hoc-v2';
-const SHELL = ['./', './index.html', './style.css', './app.js', './manifest.json',
+const CACHE = 'hat-hoc-v3';
+const SHELL = ['./', './index.html', './style.css', './app.js', './echo.js', './manifest.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 const CDN = [
   'https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js',

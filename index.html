@@ -69,11 +69,12 @@
         <span id="tDur" class="time">0:00</span>
       </div>
 
-      <div id="chips" class="flex gap-2 px-4">
+      <div id="chips" class="flex gap-2 px-4 overflow-x-auto [scrollbar-width:none]">
+        <button id="btnEcho" class="chip" aria-pressed="false">Đọc mẫu</button>
         <button id="btnVi" class="chip" aria-pressed="true">Dịch Việt</button>
         <button id="btnGap" class="chip" aria-pressed="false">Điền từ</button>
         <button id="btnSync" class="chip">Gắn mốc</button>
-        <span id="gapScore" class="ml-auto self-center time" hidden></span>
+        <span id="gapScore" class="ml-auto self-center time whitespace-nowrap" hidden></span>
       </div>
     </header>
 
@@ -134,5 +135,6 @@
 <audio id="audio" preload="auto" playsinline></audio>
 
 <script src="app.js"></script>
+<script src="echo.js"></script>
 </body>
 </html>
