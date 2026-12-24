@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <!-- interactive-widget: trên Android, bàn phím ảo đẩy layout lên thay vì che ô nhập -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Hát & Học – Tiếng Anh qua bài hát</title>
+  <meta name="description" content="Học tiếng Anh qua bài hát theo kiểu karaoke tương tác.">
+  <meta name="theme-color" content="#17152b">
+  <!-- YouTube báo lỗi 153 nếu trang không gửi referrer -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Hát & Học">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+  <script crossorigin src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Bộ icon dùng chung -->
+<svg width="0" height="0" class="absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7.5 4.6v14.8c0 .8.9 1.3 1.6.9l11.6-7.4c.6-.4.6-1.4 0-1.8L9.1 3.7c-.7-.4-1.6.1-1.6.9z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6.5 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm8 0h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 4v5h5"/><path d="M4.6 9A8 8 0 1 1 4 13"/></symbol>
+    <symbol id="i-loop" viewBox="0 0 24 24"><path d="M17 2.5 20.5 6 17 9.5"/><path d="M3.5 11V9a3 3 0 0 1 3-3h14"/><path d="M7 21.5 3.5 18 7 14.5"/><path d="M20.5 13v2a3 3 0 0 1-3 3h-14"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5v3"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V5.5L20 3v12.5"/><circle cx="6.2" cy="18" r="2.8"/><circle cx="17.2" cy="15.5" r="2.8"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 21H20v-3M9 7.5h6"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></g></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 6.5h16M9.5 6.5V4h5v2.5M6.5 6.5 7.5 20h9l1-13.5M10.5 10.5v5.5M13.5 10.5v5.5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 20h14"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-tap" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8.5" stroke-dasharray="3 3.7"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+
+  <!-- ============ TAB 1: HÁT & HỌC ============ -->
+  <section id="tabSing" class="tab">
+    <header id="stage">
+      <div id="ytWrap" hidden><div id="ytPlayer"></div></div>
+
+      <div id="nowRow" class="flex items-center gap-3 pl-4 pr-1">
+        <div id="cover" class="cover"></div>
+        <div class="min-w-0 flex-1">
+          <h1 id="songTitle" class="truncate"></h1>
+          <p id="songArtist" class="truncate"></p>
+        </div>
+        <button id="btnMore" class="icon-btn" aria-label="Tùy chọn bài hát"><svg class="ic"><use href="#i-more"/></svg></button>
+      </div>
+
+      <div id="progressRow" class="flex items-center gap-3 px-4">
+        <span id="tCur" class="time">0:00</span>
+        <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Thanh tiến trình" class="flex-1 min-w-0">
+        <span id="tDur" class="time">0:00</span>
+      </div>
+
+      <div id="chips" class="flex gap-2 px-4">
+        <button id="btnVi" class="chip" aria-pressed="true">Dịch Việt</button>
+        <button id="btnGap" class="chip" aria-pressed="false">Điền từ</button>
+        <button id="btnSync" class="chip">Gắn mốc</button>
+        <span id="gapScore" class="ml-auto self-center time" hidden></span>
+      </div>
+    </header>
+
+    <main id="lyrics" aria-label="Lời bài hát"></main>
+
+    <!-- Lớp phủ gắn mốc thời gian: chạm bất kỳ đâu -->
+    <div id="syncPad" hidden role="button" tabindex="0" aria-label="Chạm khi câu hát bắt đầu">
+      <p id="syncCount"></p>
+      <p id="syncPrev"></p>
+      <p id="syncNow"></p>
+      <p id="syncNext"></p>
+      <p id="syncHint">Chạm vào đây đúng lúc câu này bắt đầu</p>
+    </div>
+
+    <!-- Thanh điều khiển ngón cái -->
+    <div id="controls" class="thumbbar">
+      <button id="btnReplay" class="ctl"><svg class="ic"><use href="#i-replay"/></svg><span>Hát lại câu</span></button>
+      <button id="btnLoop" class="ctl" aria-pressed="false"><svg class="ic"><use href="#i-loop"/></svg><span>Lặp câu</span></button>
+      <button id="btnPlay" class="ctl-play" aria-label="Phát"><svg class="ic"><use id="playIcon" href="#i-play"/></svg></button>
+      <button id="btnRate" class="ctl"><b id="rateVal">1.0x</b><span>Tốc độ</span></button>
+      <button id="btnRec" class="ctl" aria-pressed="false"><svg class="ic"><use id="recIcon" href="#i-mic"/></svg><span id="recLabel">Ghi âm</span></button>
+    </div>
+
+    <div id="syncControls" class="thumbbar" hidden>
+      <button id="syncCancel" class="ctl"><b>Hủy</b></button>
+      <button id="syncUndo" class="ctl"><svg class="ic"><use href="#i-replay"/></svg><span>Lùi 1 câu</span></button>
+      <button id="syncPlay" class="ctl-play" aria-label="Phát"><svg class="ic"><use id="syncPlayIcon" href="#i-play"/></svg></button>
+      <button id="syncDone" class="ctl"><b>Xong</b></button>
+    </div>
+  </section>
+
+  <!-- ============ TAB 2: SỔ TAY & THƯ VIỆN ============ -->
+  <section id="tabLib" class="tab" hidden>
+    <header class="px-4 pt-3">
+      <div class="seg" role="tablist">
+        <button id="segSongs" role="tab" aria-selected="true">Bài hát</button>
+        <button id="segVocab" role="tab" aria-selected="false">Từ vựng</button>
+      </div>
+    </header>
+    <div id="libBody" class="px-4"></div>
+  </section>
+
+  <!-- ============ ĐIỀU HƯỚNG ĐÁY ============ -->
+  <nav id="nav">
+    <button id="navSing" aria-current="page"><svg class="ic"><use href="#i-note"/></svg><span>Hát & Học</span></button>
+    <button id="navLib"><span class="badge-wrap"><svg class="ic"><use href="#i-book"/></svg><em id="dueBadge" hidden></em></span><span>Sổ tay & Thư viện</span></button>
+  </nav>
+</div>
+
+<!-- ============ BOTTOM SHEET DÙNG CHUNG ============ -->
+<div id="backdrop"></div>
+<section id="sheet" role="dialog" aria-modal="true" tabindex="-1">
+  <div id="grab"><i></i></div>
+  <div id="sheetBody"></div>
+</section>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<audio id="audio" preload="auto" playsinline></audio>
+
+<script src="app.js"></script>
+</body>
+</html>

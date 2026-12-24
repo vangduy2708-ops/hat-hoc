@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Hát & Học – Tiếng Anh qua bài hát",
+  "short_name": "Hát & Học",
+  "description": "Học tiếng Anh qua bài hát theo kiểu karaoke tương tác.",
+  "lang": "vi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#17152b",
+  "theme_color": "#17152b",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
